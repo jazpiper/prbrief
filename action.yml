@@ -1,0 +1,22 @@
+name: PRBrief
+description: Bundle PR + review threads into an agent-ready brief
+inputs:
+  repo:
+    description: owner/repo
+    required: true
+  pr:
+    description: PR number
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install deps
+      shell: bash
+      run: |
+        npm ci
+    - name: Generate brief
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        node src/index.mjs
